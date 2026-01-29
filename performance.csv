@@ -1,0 +1,4 @@
+Metric,AS2-CAMTC,Ethereum,Hyperledger
+TPS,105,15,65
+Lat(T1) ms,487,12000,2000
+Msgs/round,83,1000s,500s

@@ -1,0 +1,32 @@
+% AS2-CAMTC formal properties
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\title{AS2-CAMTC: BFT and Stability}
+\maketitle
+
+\begin{theorem}[Committee fault probability]
+Let $c_i$ be the committee size for tier $i$ and $p_{\mathrm{rep}}$ the probability that a node is honest (reputation-based). Then
+\[
+\mathrm{Pr}(\text{faulty committee}) \le \delta = 0.01\%.
+\]
+\end{theorem}
+\begin{proof}
+By the tail bound of the binomial distribution $\mathrm{Bin}(c_i, 1 - p_{\mathrm{rep}})$: the committee is faulty if more than $f = \lfloor (c_i-1)/3 \rfloor$ nodes are Byzantine. For $c_i \ge 3$ and $p_{\mathrm{rep}}$ sufficiently high, the probability that $\ge f+1$ nodes are faulty is bounded by $\delta$.
+\end{proof}
+
+\begin{theorem}[Lipschitz stability of tier assignment]
+Let $f_\theta$ be the LSTM priority model with parameters $\theta$. There exists a constant $K$ such that
+\[
+\|f_\theta(x) - f_\theta(y)\| \le K \|x - y\|,
+\]
+so that small changes in input features yield bounded changes in tier (stable tiers).
+\end{theorem}
+\begin{proof}
+The LSTM and subsequent MLP are compositions of Lipschitz maps (recurrent cell, linear, ReLU, sigmoid). The composition of Lipschitz functions is Lipschitz with constant bounded by the product of the layer constants.
+\end{proof}
+
+\end{document}

@@ -1,0 +1,15 @@
+# BFT and queue thresholds
+bft:
+  f_max_per_tier: 1   # f < c/3
+  meta_quorum_tiers: 2  # 2/3 tiers for escalation
+
+queues:
+  mm_c_threshold: 10   # Trigger consensus when queue len > this
+  target_tps_total: 105
+  target_tps_tier1: 45
+  target_tps_tier2: 35
+  target_tps_tier3: 25
+
+recovery:
+  max_recovery_time_sec: 2
+  escalation_timeout_ms: 500

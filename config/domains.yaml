@@ -1,0 +1,39 @@
+# Domain-specific ML thresholds (precision, recall, tier threshold)
+domains:
+  healthcare:
+    prec: 0.97
+    rec: 0.93
+    thresh: 0.95
+    # Pretrain: cardiac=0.95
+  finance:
+    prec: 0.95
+    rec: 0.90
+    thresh: 0.98
+    # HFT=0.98
+  iot:
+    prec: 0.99
+    rec: 0.89
+    thresh: 0.99
+    # IoT alarm=0.99
+  supply:
+    prec: 0.92
+    rec: 0.88
+    thresh: 0.60
+  gaming:
+    prec: 0.94
+    rec: 0.85
+    thresh: 0.70
+
+tiers:
+  Tier1:
+    score_min: 0.90
+    latency_ms: 500
+    committee_size: 3
+  Tier2:
+    score_min: 0.60
+    latency_ms: 3000
+    committee_size: 5
+  Tier3:
+    score_min: 0.00
+    latency_ms: 10000
+    committee_size: 7

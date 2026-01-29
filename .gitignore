@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.so
+.venv/
+venv/
+env/
+
+# Node
+node_modules/
+dashboard/node_modules/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+dashboard/build/
+*.egg-info/
+dist/
+
+# Optional: uncomment to ignore trained weights (commit them for demo)
+# src/ml_priority/*.pth
+# src/ml_priority/*.pt
